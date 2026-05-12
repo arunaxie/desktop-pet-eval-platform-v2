@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>桌宠评测平台 v2</title>
+  <link rel="stylesheet" href="./assets/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- 顶部导航 -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-logo">🐾</span>
+        <span class="brand-name">桌宠评测平台</span>
+        <span class="brand-divider"></span>
+        <div class="project-selector" id="projectSelector">
+          <span class="proj-label">项目</span>
+          <div class="proj-dropdown" data-dropdown="project">
+            <span class="proj-current" id="currentProject">剑灵</span>
+            <span class="caret">▾</span>
+            <div class="dropdown-menu" id="projectMenu"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="filters">
+        <div class="filter-item">
+          <label>服务器类型</label>
+          <div class="proj-dropdown" data-dropdown="server">
+            <span id="currentServer">巅峰服</span>
+            <span class="caret">▾</span>
+            <div class="dropdown-menu" id="serverMenu"></div>
+          </div>
+        </div>
+        <div class="filter-item">
+          <label>桌宠</label>
+          <div class="proj-dropdown" data-dropdown="pet">
+            <span id="currentPet">火炮兰</span>
+            <span class="caret">▾</span>
+            <div class="dropdown-menu" id="petMenu"></div>
+          </div>
+        </div>
+        <div class="filter-item">
+          <label>Agent版本</label>
+          <div class="proj-dropdown" data-dropdown="agent">
+            <span id="currentAgent">v2.1.0</span>
+            <span class="caret">▾</span>
+            <div class="dropdown-menu" id="agentMenu"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="user-area">
+        <span class="user-avatar">张</span>
+        <span class="user-name">张三 · Admin</span>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- 侧边导航 -->
+      <aside class="sidebar">
+        <div class="nav-group">
+          <div class="nav-group-title">数据</div>
+          <a class="nav-item" data-route="dataset"><span class="nav-icon">📚</span>评测集管理</a>
+          <a class="nav-item" data-route="prompt"><span class="nav-icon">📝</span>Prompt管理</a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-title">实验</div>
+          <a class="nav-item" data-route="auto"><span class="nav-icon">🚀</span>自动评测</a>
+          <a class="nav-item" data-route="human"><span class="nav-icon">👤</span>人工评测</a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-title">分析</div>
+          <a class="nav-item" data-route="history"><span class="nav-icon">🕒</span>历史</a>
+          <a class="nav-item admin-only" data-route="dashboard"><span class="nav-icon">📊</span>统计看板</a>
+        </div>
+      </aside>
+
+      <!-- 主内容区 -->
+      <main class="main" id="main"></main>
+    </div>
+
+    <!-- 全局 Toast -->
+    <div id="toast" class="toast"></div>
+    <!-- 全局 Modal 容器 -->
+    <div id="modal-root"></div>
+    <!-- 全局 Drawer 容器 -->
+    <div id="drawer-root"></div>
+  </div>
+
+  <script src="./assets/mock.js"></script>
+  <script src="./assets/components.js"></script>
+  <script src="./assets/pages/dataset.js"></script>
+  <script src="./assets/pages/prompt.js"></script>
+  <script src="./assets/pages/auto.js"></script>
+  <script src="./assets/pages/human.js"></script>
+  <script src="./assets/pages/history.js"></script>
+  <script src="./assets/pages/dashboard.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>
