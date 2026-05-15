@@ -58,20 +58,14 @@
 
   function renderTopBar() {
     const scope = getProjectScopedOptions();
-    // 自动修正：如果当前选中值在新项目下不存在，回退到第一个
+    // 自动修正：切换项目后回退到第一个可用值
     if (!scope.servers.includes(MockDB.state.server)) MockDB.state.server = scope.servers[0];
     if (!scope.pets.includes(MockDB.state.pet))     MockDB.state.pet = scope.pets[0];
     if (!scope.agents.includes(MockDB.state.agent)) MockDB.state.agent = scope.agents[0];
 
     document.getElementById('currentProject').textContent = MockDB.state.project;
-    document.getElementById('currentServer').textContent = MockDB.state.server;
-    document.getElementById('currentPet').textContent = MockDB.state.pet;
-    document.getElementById('currentAgent').textContent = MockDB.state.agent;
 
     bindDropdown('[data-dropdown="project"]', MockDB.projects, 'project', (v) => UI.toast(`已切换到项目「${v}」`, 'success'));
-    bindDropdown('[data-dropdown="server"]', scope.servers, 'server');
-    bindDropdown('[data-dropdown="pet"]', scope.pets, 'pet');
-    bindDropdown('[data-dropdown="agent"]', scope.agents, 'agent');
   }
 
   // 点击空白关闭下拉
